@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أغلى بنوتة في الدنيا ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Reem+Kufi:wght=500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, #0f051d 0%, #05010a 100%);
+            color: #f3f0f7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ✨ خلفية النجوم المتساقطة بزاوية مائلة وثابتة */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 🔒 شاشة القفل (الصفحة الأولى) */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(8, 2, 20, 0.85);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s ease-in-out;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(3px);
+        }
+
+        #lock-screen h2 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2rem;
+            color: #e0aaff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(224, 170, 255, 0.6);
+            z-index: 1000;
+        }
+
+        #lock-screen input {
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #3c1670;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            text-align: center;
+            outline: none;
+            width: 100%;
+            max-width: 300px;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            margin-bottom: 20px;
+            z-index: 1000;
+        }
+
+        #lock-screen input:focus {
+            border-color: #ff85a2;
+            box-shadow: 0 0 15px rgba(255, 133, 162, 0.4);
+        }
+
+        #lock-screen button {
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(45deg, #7b2cbf, #ff85a2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(123, 44, 191, 0.4);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        #lock-screen button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 133, 162, 0.6);
+        }
+
+        /* 📜 محتوى الرسالة */
+        #main-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease-out;
+            z-index: 2;
+            width: 100%;
+            max-width: 700px;
+            padding: 40px 25px;
+            display: none;
+        }
+
+        .letter-card {
+            background: rgba(20, 8, 38, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 133, 162, 0.2);
+            border-radius: 24px;
+            padding: 45px 35px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+            text-align: justify;
+            line-height: 2.1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تأثير القلوب الخفيفة بالخلفية جوة الكارت */
+        .letter-card::after {
+            content: '♥';
+            position: absolute;
+            top: 15%;
+            left: 10%;
+            font-size: 8rem;
+            color: rgba(255, 133, 162, 0.02);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .letter-card::before {
+            content: '♥';
+            position: absolute;
+            bottom: 15%;
+            right: 8%;
+            font-size: 6rem;
+            color: rgba(224, 170, 255, 0.02);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .letter-card h1 {
+            font-family: 'Reem Kufi', sans-serif;
+            text-align: center;
+            font-size: 2.6rem;
+            background: linear-gradient(45deg, #ff85a2, #e0aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* تنسيقات كروت استيكرات الفلوورك الرائعة */
+        .flork-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease-out;
+        }
+        .flork-container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .flork-sticker {
+            width: 130px;
+            height: 130px;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+        }
+
+        .letter-card p {
+            font-size: 1.18rem;
+            margin-bottom: 25px;
+            color: #e2daeb;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.9s ease-out;
+        }
+
+        .letter-card p.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-heart {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #ff85a2;
+            margin-top: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* 🦋 أنيميشن الفراشات المضيئة والمميزة */
+        .butterfly-glow {
+            position: fixed;
+            z-index: 1000;
+            pointer-events: none;
+            width: 45px;
+            height: 45px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="%23ff85a2" d="M32 24c-2-6-8-10-14-10S4 18 4 25c0 8 10 19 28 27 18-8 28-19 28-27 0-7-10-11-14-11s-12 4-14 10z" opacity="0.2"/><path fill="%23e0aaff" d="M32 28C26 16 14 14 8 20c-5 5-4 15 3 22l21 14 21-14c7-7 8-17 3-22-6-6-18-4-24 8z"/></svg>') no-repeat center/contain;
+            filter: drop-shadow(0 0 12px #ff85a2) drop-shadow(0 0 20px #e0aaff);
+            animation: flyAround 4s linear forwards;
+        }
+
+        @keyframes flyAround {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 1; }
+            100% {
+                transform: translateY(-15vh) translateX(var(--randomX)) scale(1.1) rotate(var(--randomRotate));
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .letter-card { padding: 30px 20px; }
+            .letter-card h1 { font-size: 2.1rem; }
+            .letter-card p { font-size: 1.08rem; }
+            .flork-sticker { width: 100px; height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <canvas id="particles-js"></canvas>
+
+    <div id="lock-screen">
+        <h2>الموقع ده معمول لشخص واحد بس غالي عليا.. يا ترى أنتِ مين؟ ✨</h2>
+        <input type="text" id="name-input" placeholder="اكتبي اسم الدلع هنا... 💕" autocomplete="off">
+        <button onclick="unlockPage()">ادخلي هنا 🌸</button>
+    </div>
+
+    <div id="main-content">
+        <div class="letter-card">
+            <h1>إلى أجمل لولو في الدنيا.. ✨</h1>
+            
+            <div class="flork-container flork-p">
+                <svg class="flork-sticker" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12,45 C9,40 2,42 5,48 C8,54 12,58 12,58 C12,58 16,54 19,48 C22,42 15,40 12,45 Z" fill="#ff4d6d" />
+                    <path d="M88,30 C85,25 78,27 81,33 C84,39 88,43 88,43 C88,43 92,39 95,33 C98,27 91,25 88,30 Z" fill="#ff4d6d" />
+                    <path d="M82,62 C79,57 72,59 75,65 C78,71 82,75 82,75 C82,75 86,71 89,65 C92,59 85,57 82,62 Z" fill="#ff4d6d" />
+                    <path d="M35,85 C35,60 30,45 45,40 C60,35 75,45 70,65 C68,75 72,85 72,85" stroke="#000" stroke-width="2.5" fill="#fff" stroke-linejoin="round"/>
+                    <path d="M38,62 C43,62 46,65 44,70" stroke="#000" stroke-width="2.5" fill="none" /> <path d="M64,66 C60,66 57,69 58,73" stroke="#000" stroke-width="2.5" fill="none" /> <ellipse cx="48" cy="52" rx="4" ry="2.5" fill="#ff85a2" opacity="0.7" />
+                    <ellipse cx="62" cy="54" rx="4" ry="2.5" fill="#ff85a2" opacity="0.7" />
+                    <circle cx="50" cy="47" r="1.5" fill="#000"/>
+                    <circle cx="58" cy="48" r="1.5" fill="#000"/>
+                    <path d="M51,55 Q54,58 57,54" stroke="#000" stroke-width="2" fill="none"/>
+                </svg>
+            </div>
+            
+            <p class="letter-p">مش عارف أبدأ كلامي منين ولا فيه كلام في الدنيا ممكن يوصف مكانتك وغلاوتك في قلبي ساعات بنقابل في حياتنا ناس كتير بس بيفضل فيه شخص واحد بس هو اللي وجوده بيغير كل حاجة.. بنوتة واحدة بس هي اللي بتدخل حياتنا فتبدلها لي جنه وتخلي الأيام الصعبة تعدي واللحظات الحلوة تفضل محفورة في الذاكرة البنوتة دي هي انتي.</p>
+            
+            <p class="letter-p">أنا حابب أقولك إنك مش مجرد حد غالي عليا انتي الروح اللي مأقدرش أستغنى عنها والضحكة اللي بتنور أيامي وتخليها تضحك شكراً على رقتك و على طيبة قلبك و على كل مرة كانتي فيها سبب في ضحكتي وفرحتي من جوايا شكراً على كل تفصيلة صغيرة شاركناها سوا وعلى الإحساس الحلو اللي بكون فيه وأنا جنبك.. إحساس بالراحة والأمان مابلاقيهوش في أي مكان تاني في الدنيا.</p>
+            
+            <p class="letter-p">كل يوم بيمر و أنتي معايا بيأكد لي فيه إنك أجمل نِعمة وأرق هدية ربنا رزقني بيها الدنيا ساعات بتكون زحمة وتفاصيلها كتير وتعبها أكتر بس لما بفتكر إنك معايا ولما بشوف ضحكتك كل حاجة بتهون والدنيا بتبقى في عيني ألطف وأجمل بكتير ضحكتك دي بالدنيا كلها عندي وهي اللي بتهون عليا أي تعب في الأيام.</p>
+            
+            <p class="letter-p">أتمنى تفتكري دايما إن فيه حد بيحبك من كل قلبه حد بيتمنى ليكي الفرحة والراحة والنجاح في كل خطوة بتخطيها وحد هيفضل دايماً جنبك، سِندك وأمانك في كل وقت وفي أي ظرف أنتي أثمن حاجة في حياتي ومكانتك في قلبي بتكبر مع كل ثانية بتمر.</p>
+            
+            <p class="letter-p">ربنا يديمك في حياتي فرحة مابتنتهيش ويحفظك ليا من كل شر ونفضل دايما سوا ولبعض لآخر العمر و نفضل نرازي في بعض كل لحظة وأنتي أغلى وأجمل حاجة في دنيتي.</p>
+
+            <div class="flork-container flork-p">
+                <svg class="flork-sticker" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,85 C45,55 35,40 50,35 C65,30 68,45 62,65 C60,72 63,85 63,85" stroke="#000" stroke-width="2.5" fill="#fff" stroke-linejoin="round"/>
+                    <circle cx="48" cy="44" r="1.5" fill="#000"/>
+                    <circle cx="56" cy="43" r="1.5" fill="#000"/>
+                    <path d="M49,49 Q52,52 55,48" stroke="#000" stroke-width="2" fill="none"/>
+                    <ellipse cx="45" cy="46" rx="3.5" ry="2" fill="#ff85a2" opacity="0.6" />
+                    <ellipse cx="59" cy="45" rx="3.5" ry="2" fill="#ff85a2" opacity="0.6" />
+                    <path d="M42,58 Q34,60 38,65 Q44,64 45,61" stroke="#000" stroke-width="2.5" fill="none"/>
+                    <path d="M58,56 Q66,58 63,63 Q56,62 54,59" stroke="#000" stroke-width="2.5" fill="none"/>
+                    <path d="M39,64 Q42,76 43,80" stroke="green" stroke-width="2" fill="none"/> <circle cx="41" cy="61" r="5" fill="#ff85a2"/> <circle cx="45" cy="63" r="5" fill="#ff85a2"/>
+                    <circle cx="42" cy="66" r="5" fill="#ff85a2"/>
+                    <circle cx="37" cy="65" r="5" fill="#ff85a2"/>
+                    <circle cx="37" cy="60" r="5" fill="#ff85a2"/>
+                    <circle cx="41" cy="63" r="3" fill="#ffee55"/> </svg>
+            </div>
+
+            <div class="footer-heart">❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // 🌟 كود النجوم المتساقطة بزاوية مائلة (Meteor / Star shower effect)
+        const canvas = document.getElementById('particles-js');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedY = Math.random() * 2 + 1; 
+                this.speedX = -(this.speedY * 0.7); // زاوية ميل ممتازة لليسار
+                this.opacity = Math.random();
+                this.fadeSpeed = Math.random() * 0.02 + 0.005;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                
+                if (this.y > canvas.height || this.x < 0) {
+                    this.y = 0;
+                    this.x = Math.random() * canvas.width + (canvas.width * 0.3);
+                }
+                
+                this.opacity += this.fadeSpeed;
+                if (this.opacity > 1 || this.opacity < 0) {
+                    this.fadeSpeed = -this.fadeSpeed;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(235, 215, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 110; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        init();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 🦋 دالة إطلاق أنيميشن الفراشات المضيئة الفاخرة
+        function createButterflies() {
+            const container = document.body;
+
+            for (let i = 0; i < 35; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.classList.add('butterfly-glow');
+                
+                butterfly.style.left = Math.random() * 100 + 'vw';
+                butterfly.style.setProperty('--randomX', (Math.random() * 400 - 200) + 'px');
+                butterfly.style.setProperty('--randomRotate', (Math.random() * 180 - 90) + 'deg');
+                butterfly.style.animationDelay = (Math.random() * 1.5) + 's';
+                
+                container.appendChild(butterfly);
+
+                setTimeout(() => {
+                    butterfly.remove();
+                }, 4000);
+            }
+        }
+
+        // 🔒 دالة التحقق والدخول السري
+        function unlockPage() {
+            const input = document.getElementById('name-input').value.trim();
+            
+            if(input !== "لولو") {
+                alert("تؤ تؤ.. الاسم ده مش مسموح له يشوف السر اللي هنا! اكتب اسم الدلع الصح 😉");
+                return;
+            }
+
+            // 1. إطلاق الفراشات فوراً
+            createButterflies();
+
+            // 2. تشغيل نغمة "عيشالك" الهادئة
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => console.log("المتصفح يمنع التشغيل التلقائي حتى التفاعل"));
+
+            const lockScreen = document.getElementById('lock-screen');
+            const mainContent = document.getElementById('main-content');
+
+            // 3. إخفاء شاشة القفل وتدرج ظهور الكارت ومحتوياته
+            setTimeout(() => {
+                lockScreen.style.opacity = '0';
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        mainContent.style.transform = 'translateY(0)';
+                        showElements();
+                    }, 100);
+                }, 1000);
+            }, 600); 
+        }
+
+        // دالة إظهار العبارات والاستيكرات بالتتابع السينمائي الرائع
+        function showElements() {
+            const elements = document.querySelectorAll('.letter-p, .flork-container');
+            elements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('show');
+                }, index * 750);
+            });
+        }
+    </script>
+</body>
+</html>
